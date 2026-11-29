@@ -1,0 +1,94 @@
+services:
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    secrets:
+      - openai_api_key
+      - apify_token
+      - resend_api_key
+      - supabase_service_role_key
+    environment:
+      SUPABASE_URL: ${SUPABASE_URL}
+    networks:
+      - gateway_internal
+      - egress
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      - gateway
+    environment:
+      GATEWAY_URL: http://gateway:8000
+      COOKIE_SECURE: "false"
+      SUPABASE_URL: ${SUPABASE_URL}
+    secrets:
+      - database_url
+      - session_secret
+    volumes:
+      - ./backend/app/prompts:/srv/app/prompts
+      - ./backend/eval:/srv/eval:ro
+      # Read-only view of backend/ so the manager can read program.md (JAWAHER's file).
+      - ./backend:/srv/source:ro
+      - prompt_history:/srv/prompt_history
+    networks:
+      - default
+      - gateway_internal
+
+  scheduler:
+    build: ./backend
+    command: ["python", "-m", "app.jobs.scheduler"]
+    restart: unless-stopped
+    depends_on:
+      - gateway
+    environment:
+      GATEWAY_URL: http://gateway:8000
+      SUPABASE_URL: ${SUPABASE_URL}
+    secrets:
+      - database_url
+      - session_secret
+    volumes:
+      - ./backend/app/prompts:/srv/app/prompts
+      - ./backend/eval:/srv/eval:ro
+      - ./backend:/srv/source:ro
+      - prompt_history:/srv/prompt_history
+    healthcheck:
+      disable: true
+    networks:
+      - default
+      - gateway_internal
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - default
+
+networks:
+  default:
+  egress:
+  # Only the backend and the gateway share this network; it has no internet route.
+  gateway_internal:
+    internal: true
+
+volumes:
+  # Git history of prompt edits (admin and manager), manager results.tsv and reports.
+  prompt_history:
+
+secrets:
+  database_url:
+    file: ./secrets/database_url.txt
+  session_secret:
+    file: ./secrets/session_secret.txt
+  openai_api_key:
+    file: ./secrets/openai_api_key.txt
+  apify_token:
+    file: ./secrets/apify_token.txt
+  resend_api_key:
+    file: ./secrets/resend_api_key.txt
+  supabase_service_role_key:
+    file: ./secrets/supabase_service_role_key.txt

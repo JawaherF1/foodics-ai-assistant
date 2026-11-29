@@ -1,0 +1,23 @@
+# Production overrides (Hetzner server). Use with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# A shared Caddy reverse proxy terminates HTTPS for foodics.webj.online and proxies to the
+# frontend over the external "web" network, so no container publishes a port here.
+services:
+  backend:
+    environment:
+      COOKIE_SECURE: "true"
+      # foodics.webj.online is the domain verified in Resend, so codes reach any customer.
+      EMAIL_FROM: "Foodics <noreply@foodics.webj.online>"
+
+  frontend:
+    ports: !reset []
+    networks:
+      default:
+      web:
+        aliases:
+          - foodics-frontend
+
+networks:
+  web:
+    external: true

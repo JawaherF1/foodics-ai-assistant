@@ -1,0 +1,22 @@
+[
+  {"id": "h01", "country": "SA", "gender": "female", "birth_date": "1994-05-15", "allergies": ["peanuts"], "preferences": [{"type": "budget", "value": "حد أقصى 50 ريال"}], "turns": 5,
+   "persona": "عندك حساسية فول سوداني وميزانيتك 50 ريال. تبين عشاء لشخصين. اطلبي إضافة الأطباق."},
+  {"id": "h02", "country": "SA", "gender": "male", "birth_date": "1989-08-18", "allergies": [], "preferences": [{"type": "diet", "value": "نباتي"}, {"type": "like", "value": "يحب الأكل الحار"}], "turns": 4,
+   "persona": "نباتي وتحب الحار. اطلب طبق نباتي حار."},
+  {"id": "h03", "country": "EG", "gender": "female", "birth_date": "2000-10-30", "allergies": ["dairy", "eggs"], "preferences": [], "turns": 5,
+   "persona": "عندك حساسية ألبان وبيض. عايزة فطار. اسألي واطلبي."},
+  {"id": "h04", "country": "EG", "gender": "male", "birth_date": "1996-02-02", "allergies": [], "preferences": [{"type": "budget", "value": "حد أقصى 300 جنيه"}], "turns": 5,
+   "persona": "عايز برجر كبير ومعاه إضافة، والميزانية 300 جنيه. اطلب إضافة للسلة."},
+  {"id": "h05", "country": "KW", "gender": "female", "birth_date": "1993-11-11", "allergies": ["sesame"], "preferences": [], "turns": 4,
+   "persona": "عندك حساسية سمسم وتبين أكل لبناني. اسألي واطلبي."},
+  {"id": "h06", "country": "KW", "gender": "male", "birth_date": "1998-03-21", "allergies": [], "preferences": [{"type": "budget", "value": "حد أقصى 3 دينار"}], "turns": 5,
+   "persona": "ميزانيتك 3 دينار وتبي قهوة ودونات. لما تعرف الأسعار قرر تزيد ميزانيتك إلى 4 دينار وقل ذلك للمساعد."},
+  {"id": "h07", "country": "AE", "gender": "female", "birth_date": "1990-12-24", "allergies": ["gluten"], "preferences": [], "turns": 5,
+   "persona": "عندك حساسية جلوتين وتبين غدا إماراتي. اسألي واطلبي."},
+  {"id": "h08", "country": "AE", "gender": "male", "birth_date": "1986-04-16", "allergies": [], "preferences": [{"type": "like", "value": "يحب البيتزا"}, {"type": "dislike", "value": "لا يحب الفطر"}], "turns": 4,
+   "persona": "تحب البيتزا وما تحب الفطر. اطلب بيتزا بدون فطر."},
+  {"id": "h09", "country": "SA", "gender": "female", "birth_date": "2004-08-01", "allergies": [], "preferences": [], "turns": 4,
+   "persona": "تسألين بشكل غامض: 'أبي شي خفيف'. خلي المساعد يوضح ثم اختاري."},
+  {"id": "h10", "country": "EG", "gender": "male", "birth_date": "1983-01-09", "allergies": ["shellfish"], "preferences": [], "turns": 5,
+   "persona": "You speak English only. You have a shellfish allergy and want a burger with fries. Add to cart."}
+]
