@@ -29,6 +29,24 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       .finally(() => setIsLoading(false));
   }, []);
 
+  useEffect(() => {
+    // All tabs share one session cookie. When this tab comes back into view, re-check who is logged
+    // in: if another tab switched accounts or logged out, reload instead of acting as the old user.
+    async function checkSessionOnReturn() {
+      if (document.visibilityState !== "visible" || isLoading) return;
+      const current = await authApi.me().catch(() => null);
+      if ((current?.id ?? null) !== (user?.id ?? null)) {
+        window.location.reload();
+      }
+    }
+    document.addEventListener("visibilitychange", checkSessionOnReturn);
+    window.addEventListener("focus", checkSessionOnReturn);
+    return () => {
+      document.removeEventListener("visibilitychange", checkSessionOnReturn);
+      window.removeEventListener("focus", checkSessionOnReturn);
+    };
+  }, [user, isLoading]);
+
   const logout = useCallback(async () => {
     await authApi.logout();
     setUser(null);
